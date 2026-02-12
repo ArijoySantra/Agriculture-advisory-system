@@ -1,0 +1,92 @@
+{
+  "rice": {
+    "name": "Rice",
+    "icon": "🌾",
+    "scientific_name": "Oryza sativa",
+    "season": "Kharif (June-Nov)",
+    "temperature": "20-35°C",
+    "rainfall": "100-200 cm",
+    "soil": "Clay loam",
+    "duration": "90-150 days",
+    "water_requirement": "High",
+    "nutrient_requirement": {
+      "nitrogen": "100-120 kg/ha",
+      "phosphorus": "50-60 kg/ha",
+      "potassium": "40-50 kg/ha"
+    },
+    "varieties": ["Pusa Basmati", "Sona Masuri", "IR-64"],
+    "states": ["West Bengal", "UP", "Punjab", "AP", "Telangana"]
+  },
+  "wheat": {
+    "name": "Wheat",
+    "icon": "🌾",
+    "scientific_name": "Triticum aestivum",
+    "season": "Rabi (Oct-Mar)",
+    "temperature": "15-25°C",
+    "rainfall": "50-100 cm",
+    "soil": "Loam",
+    "duration": "100-150 days",
+    "water_requirement": "Medium",
+    "nutrient_requirement": {
+      "nitrogen": "80-100 kg/ha",
+      "phosphorus": "40-50 kg/ha",
+      "potassium": "30-40 kg/ha"
+    },
+    "varieties": ["HD-2967", "PBW-343", "DBW-17"],
+    "states": ["UP", "Punjab", "Haryana", "MP", "Bihar"]
+  },
+  "maize": {
+    "name": "Maize",
+    "icon": "🌽",
+    "scientific_name": "Zea mays",
+    "season": "Kharif/Rabi",
+    "temperature": "25-30°C",
+    "rainfall": "60-100 cm",
+    "soil": "Well-drained loam",
+    "duration": "90-120 days",
+    "water_requirement": "Medium",
+    "nutrient_requirement": {
+      "nitrogen": "120-150 kg/ha",
+      "phosphorus": "60-80 kg/ha",
+      "potassium": "40-50 kg/ha"
+    },
+    "varieties": ["Ganga-5", "Hema", "Deccan"],
+    "states": ["Karnataka", "AP", "Bihar", "MP", "UP"]
+  },
+  "cotton": {
+    "name": "Cotton",
+    "icon": "🌿",
+    "scientific_name": "Gossypium",
+    "season": "Kharif",
+    "temperature": "25-35°C",
+    "rainfall": "50-100 cm",
+    "soil": "Black soil",
+    "duration": "150-180 days",
+    "water_requirement": "Medium",
+    "nutrient_requirement": {
+      "nitrogen": "80-100 kg/ha",
+      "phosphorus": "40-50 kg/ha",
+      "potassium": "40-50 kg/ha"
+    },
+    "varieties": ["Bunny", "Brahma", "Ajit"],
+    "states": ["Gujarat", "Maharashtra", "Telangana", "AP"]
+  },
+  "sugarcane": {
+    "name": "Sugarcane",
+    "icon": "🎋",
+    "scientific_name": "Saccharum officinarum",
+    "season": "Annual",
+    "temperature": "20-30°C",
+    "rainfall": "150-200 cm",
+    "soil": "Loam",
+    "duration": "270-360 days",
+    "water_requirement": "Very High",
+    "nutrient_requirement": {
+      "nitrogen": "200-250 kg/ha",
+      "phosphorus": "80-100 kg/ha",
+      "potassium": "80-100 kg/ha"
+    },
+    "varieties": ["Co-86032", "Co-62175", "Co-0238"],
+    "states": ["UP", "Maharashtra", "Karnataka", "Tamil Nadu"]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "rice": {
+    "basal": "DAP @ 50-60 kg/ha + MOP @ 40 kg/ha",
+    "top_dressing": "Urea @ 50-60 kg/ha in 2 splits",
+    "organic": "FYM @ 10 t/ha, Green manure, Azolla",
+    "deficiency": {
+      "nitrogen": "Urea @ 25 kg/ha as top dressing",
+      "phosphorus": "SSP @ 30 kg/ha",
+      "potassium": "MOP @ 20 kg/ha"
+    }
+  },
+  "wheat": {
+    "basal": "DAP @ 60-70 kg/ha + MOP @ 30 kg/ha",
+    "top_dressing": "Urea @ 40-50 kg/ha at crown root stage",
+    "organic": "FYM @ 10 t/ha, Compost, Green manure",
+    "deficiency": {
+      "nitrogen": "Urea @ 20 kg/ha as foliar spray",
+      "phosphorus": "DAP @ 25 kg/ha",
+      "potassium": "MOP @ 15 kg/ha"
+    }
+  },
+  "maize": {
+    "basal": "DAP @ 60-80 kg/ha + MOP @ 40 kg/ha",
+    "top_dressing": "Urea @ 60-70 kg/ha in 2 splits",
+    "organic": "FYM @ 8 t/ha, Vermicompost, Green manure",
+    "deficiency": {
+      "nitrogen": "Urea @ 30 kg/ha as top dressing",
+      "phosphorus": "SSP @ 25 kg/ha",
+      "potassium": "MOP @ 20 kg/ha"
+    }
+  },
+  "cotton": {
+    "basal": "DAP @ 50-60 kg/ha + MOP @ 30 kg/ha",
+    "top_dressing": "Urea @ 40-50 kg/ha at flowering",
+    "organic": "FYM @ 8 t/ha, Neem cake, Vermicompost",
+    "deficiency": {
+      "nitrogen": "Urea @ 15 kg/ha as foliar spray",
+      "phosphorus": "DAP @ 20 kg/ha",
+      "potassium": "MOP @ 15 kg/ha"
+    }
+  },
+  "sugarcane": {
+    "basal": "DAP @ 100-120 kg/ha + MOP @ 80 kg/ha",
+    "top_dressing": "Urea @ 150-200 kg/ha in 3 splits",
+    "organic": "FYM @ 15 t/ha, Pressmud, Compost",
+    "deficiency": {
+      "nitrogen": "Urea @ 50 kg/ha as side dressing",
+      "phosphorus": "SSP @ 40 kg/ha",
+      "potassium": "MOP @ 30 kg/ha"
+    }
+  },
+  "groundnut": {
+    "basal": "SSP @ 100-120 kg/ha + MOP @ 30 kg/ha",
+    "top_dressing": "Gypsum @ 400 kg/ha at flowering",
+    "organic": "FYM @ 5 t/ha, Rhizobium culture, PSB",
+    "deficiency": {
+      "nitrogen": "Urea @ 10 kg/ha as foliar spray",
+      "phosphorus": "SSP @ 25 kg/ha",
+      "potassium": "MOP @ 10 kg/ha"
+    }
+  },
+  "vegetables": {
+    "basal": "DAP @ 50-60 kg/ha + MOP @ 40 kg/ha",
+    "top_dressing": "Urea @ 30-40 kg/ha in splits",
+    "organic": "Vermicompost @ 3 t/ha, Neem cake, Panchagavya",
+    "deficiency": {
+      "nitrogen": "Urea @ 10 kg/ha as foliar spray",
+      "phosphorus": "DAP @ 15 kg/ha",
+      "potassium": "MOP @ 10 kg/ha"
+    }
+  }
+}   

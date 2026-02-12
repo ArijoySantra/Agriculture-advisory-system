@@ -1,0 +1,286 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel - AgroSmart</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            color: white;
+            padding: 20px;
+        }
+        .navbar {
+            background: rgba(0,0,0,0.9);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo img { height: 40px; }
+        .logo h2 { color: white; }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+        .nav-links a:hover { color: #ffdd57; }
+        .container {
+            max-width: 1200px;
+            margin: 100px auto 40px;
+        }
+        .admin-card {
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        h1 { color: #ffdd57; margin-bottom: 20px; }
+        h2 { color: #ffdd57; margin: 30px 0 20px; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-box {
+            background: rgba(0,0,0,0.4);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #ffdd57;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th {
+            text-align: left;
+            padding: 12px;
+            color: #ffdd57;
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 0.9em;
+        }
+        .btn-danger { background: #e74c3c; color: white; }
+        .btn-primary { background: #27ae60; color: white; }
+        .btn-sm { padding: 4px 8px; font-size: 0.8em; }
+        .messages {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .success { background: rgba(39,174,96,0.2); color: #27ae60; }
+        .error { background: rgba(231,76,60,0.2); color: #ff6b6b; }
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #e0e0e0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        @media screen and (max-width: 768px) {
+            .navbar { flex-direction: column; padding: 15px; }
+            .nav-links { margin-top: 10px; }
+            .container { margin-top: 150px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="{% static 'crop_app/images/logo_white.png' %}" alt="AgroSmart">
+            <h2>AgroSmart Admin</h2>
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'index' %}">Home</a>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'services' %}">Services</a>
+            <a href="{% url 'admin:index' %}" style="background: #e74c3c; padding: 8px 20px; border-radius: 5px;">Django Admin</a>
+            <a href="{% url 'logout' %}" style="color: #ff6b6b;">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="messages {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="admin-card">
+            <h1>🛡️ Admin Panel</h1>
+            <p>Welcome, <strong style="color: #ffdd57;">{{ admin_name }}</strong> ({{ admin_email }})</p>
+            <p style="color: #e0e0e0; margin-top: 10px;">📅 {% now "F d, Y" %}</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-number">{{ total_users }}</div>
+                <div>Total Farmers</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">{{ total_predictions }}</div>
+                <div>Crop Predictions</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">{{ total_messages }}</div>
+                <div>Contact Messages</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">{{ unread_messages }}</div>
+                <div>Unread</div>
+            </div>
+        </div>
+
+        <!-- Top Crop -->
+        <div class="admin-card">
+            <h2>🏆 Most Recommended Crop</h2>
+            <p style="font-size: 1.5em; color: #ffdd57;">{{ top_crop }}</p>
+            <p style="color: #27ae60;">{{ top_crop_count }} predictions</p>
+        </div>
+
+        <!-- Recent Predictions -->
+        <div class="admin-card">
+            <h2>📊 Recent Crop Predictions</h2>
+            <table>
+                <tr>
+                    <th>Date</th>
+                    <th>User ID</th>
+                    <th>Crop</th>
+                    <th>Confidence</th>
+                </tr>
+                {% for pred in recent_predictions %}
+                <tr>
+                    <td>{{ pred.prediction_date|date:"M d, Y" }}</td>
+                    <td>#{{ pred.user_id }}</td>
+                    <td style="color: #27ae60;">{{ pred.predicted_crop }}</td>
+                    <td>{{ pred.confidence }}%</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4" style="text-align: center;">No predictions yet</td></tr>
+                {% endfor %}
+            </table>
+            <div style="margin-top: 20px;">
+                <a href="{% url 'admin_export_predictions' %}" class="btn btn-primary">📥 Export Predictions CSV</a>
+            </div>
+        </div>
+
+        <!-- Users Section -->
+        <h2>👥 Farmers</h2>
+        <div class="admin-card">
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Action</th>
+                </tr>
+                {% for user in all_users %}
+                <tr>
+                    <td>{{ user.first_name }} {{ user.last_name }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.phone_number }}</td>
+                    <td>
+                        <form method="POST" action="{% url 'admin_delete_user' user.user_id %}" onsubmit="return confirm('Delete this user?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4">No users found</td></tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <!-- Messages Section -->
+        <h2>📨 Contact Messages</h2>
+        <div class="admin-card">
+            <div style="margin-bottom: 15px;">
+                <a href="{% url 'admin_export_messages' %}" class="btn btn-primary">📥 Export Messages CSV</a>
+            </div>
+            <table>
+                <tr>
+                    <th>Date</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Subject</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+                {% for msg in all_messages %}
+                <tr>
+                    <td>{{ msg.created_at|date:"Y-m-d" }}</td>
+                    <td>{{ msg.name }}</td>
+                    <td>{{ msg.email }}</td>
+                    <td>{{ msg.subject|truncatechars:30 }}</td>
+                    <td>
+                        {% if msg.is_read %}
+                        <span style="color: #27ae60;">Read</span>
+                        {% else %}
+                        <span style="color: #f39c12;">Unread</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <form method="POST" action="{% url 'admin_toggle_message' msg.id %}" style="display: inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm" style="background: #3498db;">
+                                {{ msg.is_read|yesno:"Unread,Read" }}
+                            </button>
+                        </form>
+                        <form method="POST" action="{% url 'admin_delete_message' msg.id %}" style="display: inline;" onsubmit="return confirm('Delete message?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6">No messages</td></tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <!-- Quick Actions -->
+        <div style="display: flex; gap: 15px; margin-top: 30px; justify-content: center;">
+            <a href="{% url 'admin_export_predictions' %}" class="btn btn-primary">📊 Export Predictions</a>
+            <a href="{% url 'admin_export_messages' %}" class="btn btn-primary">📧 Export Messages</a>
+            <a href="{% url 'admin:index' %}" class="btn btn-primary" style="background: #3498db;">🔧 Django Admin</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© {% now "Y" %} AgroSmart Admin | Restricted Access - Administrators Only</p>
+    </footer>
+</body>
+</html>

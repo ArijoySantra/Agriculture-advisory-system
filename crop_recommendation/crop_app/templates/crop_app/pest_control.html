@@ -1,0 +1,171 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pest Control - AgroSmart</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            color: white;
+            padding: 20px;
+        }
+        .container { max-width: 1200px; margin: 100px auto; }
+        .navbar {
+            background: rgba(0,0,0,0.9);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        .logo { display: flex; align-items: center; gap: 10px; }
+        .logo img { height: 40px; }
+        .logo h2 { color: white; }
+        .nav-links a { color: white; text-decoration: none; margin-left: 20px; }
+        .nav-links a:hover { color: #ffdd57; }
+        .card {
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        h1 { color: #ffdd57; }
+        
+        /* ✅ FIXED: Dropdown styles */
+        select {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            margin: 20px 0;
+            cursor: pointer;
+        }
+        
+        /* ✅ CRITICAL: Makes options white */
+        select option {
+            background-color: #243b55;
+            color: white;
+            padding: 10px;
+        }
+        
+        /* ✅ Selected option */
+        select option:checked {
+            background-color: #27ae60;
+            color: white;
+        }
+        
+        /* ✅ For Firefox */
+        select option:hover {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .pest-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .pest-card {
+            background: rgba(0,0,0,0.5);
+            border-radius: 15px;
+            padding: 20px;
+            border-left: 8px solid #e74c3c;
+        }
+        .pest-card h3 { color: #e74c3c; margin-bottom: 15px; }
+        .pest-card p { margin: 10px 0; color: #e0e0e0; }
+        .pest-card strong { color: #ffdd57; }
+        .btn {
+            background: #27ae60;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background: #219955;
+            transform: translateY(-2px);
+        }
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #e0e0e0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="{% static 'crop_app/images/logo_white.png' %}" alt="AgroSmart">
+            <h2>AgroSmart</h2>
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'index' %}">Home</a>
+            <a href="{% url 'services' %}">Services</a>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            {% if request.session.user_id %}
+                <a href="{% url 'profile' %}" style="background: #27ae60; padding: 8px 20px; border-radius: 5px;">👤 {{ request.session.user_first_name }}</a>
+                <a href="{% url 'logout' %}" style="color: #ff6b6b;">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}" style="background: #27ae60; padding: 8px 20px; border-radius: 5px;">Login</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h1>🐛 Pest Control</h1>
+            <p style="color: #e0e0e0; margin-bottom: 20px;">Select your crop to see pest management solutions</p>
+            
+            <form method="GET">
+                <select name="crop" onchange="this.form.submit()">
+                    {% for crop in crops %}
+                    <option value="{{ crop }}" {% if selected_crop == crop %}selected{% endif %}>
+                        {{ crop|title }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </form>
+
+            {% if crop_data %}
+            <h2 style="color: #ffdd57; margin-top: 30px; display: flex; align-items: center; gap: 10px;">
+                <span style="font-size: 1.5em;">{{ crop_data.icon }}</span> {{ crop_data.name }}
+            </h2>
+            
+            <div class="pest-grid">
+                {% for pest in crop_data.pests %}
+                <div class="pest-card">
+                    <h3>🐛 {{ pest.name }}</h3>
+                    <p><strong>Symptoms:</strong> {{ pest.symptoms }}</p>
+                    <p><strong>🧪 Chemical:</strong> {{ pest.chemical }}</p>
+                    <p><strong>🌱 Organic:</strong> {{ pest.organic }}</p>
+                    <p><strong>🛡️ Prevention:</strong> {{ pest.prevention }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            <div style="margin-top: 30px; display: flex; gap: 15px;">
+                <a href="{% url 'services' %}" class="btn">← Back to Services</a>
+                <a href="#" onclick="window.location.reload()" class="btn" style="background: #3498db;">⟳ Reset</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© {% now "Y" %} AgroSmart | Developed by Monalisa Kabi</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop Information - AgroSmart</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            color: white;
+            padding: 20px;
+        }
+        .container { max-width: 1200px; margin: 100px auto; }
+        .navbar {
+            background: rgba(0,0,0,0.9);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+        }
+        .card {
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+        }
+        h1 { color: #ffdd57; }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .info-item {
+            background: rgba(0,0,0,0.4);
+            padding: 15px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="{% static 'crop_app/images/logo_white.png' %}" alt="AgroSmart">
+            <h2>AgroSmart</h2>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h1>🌾 Crop Information</h1>
+            
+            <form method="GET">
+                <select name="crop" onchange="this.form.submit()" style="width:100%; padding:15px; margin:20px 0;">
+                    {% for crop in crops %}
+                    <option value="{{ crop }}" {% if selected_crop == crop %}selected{% endif %}>
+                        {{ crop|title }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </form>
+
+            {% if crop_info %}
+            <h2 style="color: #ffdd57;">{{ crop_info.icon }} {{ crop_info.name }}</h2>
+            <p><em>{{ crop_info.scientific_name }}</em></p>
+            
+            <div class="info-grid">
+                <div class="info-item"><strong>Season:</strong> {{ crop_info.season }}</div>
+                <div class="info-item"><strong>Duration:</strong> {{ crop_info.duration }}</div>
+                <div class="info-item"><strong>Temperature:</strong> {{ crop_info.temperature }}</div>
+                <div class="info-item"><strong>Rainfall:</strong> {{ crop_info.rainfall }}</div>
+                <div class="info-item"><strong>Soil:</strong> {{ crop_info.soil }}</div>
+                <div class="info-item"><strong>Water:</strong> {{ crop_info.water_requirement }}</div>
+            </div>
+            
+            <h3 style="color: #ffdd57; margin-top: 30px;">📋 Varieties</h3>
+            <p>{{ crop_info.varieties|join:", " }}</p>
+            
+            <h3 style="color: #ffdd57; margin-top: 30px;">📍 Growing States</h3>
+            <p>{{ crop_info.states|join:", " }}</p>
+            {% endif %}
+            
+            <a href="{% url 'services' %}" style="display:inline-block; margin-top:30px; padding:10px 20px; background:#27ae60; color:white; text-decoration:none; border-radius:5px;">← Back</a>
+        </div>
+    </div>
+</body>
+</html>

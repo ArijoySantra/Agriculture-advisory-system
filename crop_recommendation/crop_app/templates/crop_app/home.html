@@ -1,0 +1,376 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop Recommendation - AgroSmart</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #141e30, #243b55); /* Dark blue gradient - matches dashboard */
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 20px;
+            margin-top: 100px;
+        }
+        
+        /* Navbar - matches index.html */
+        .navbar {
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .logo h2 {
+            color: white;
+            margin: 0;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffdd57;
+        }
+
+        .login-btn {
+            background: #27ae60;
+            padding: 8px 20px;
+            border-radius: 5px;
+        }
+
+        .login-btn:hover {
+            background: #219955;
+        }
+        
+        header { 
+            text-align: center; 
+            margin: 30px 0; 
+        }
+        
+        h1 { 
+            color: #ffdd57; /* Yellow - matches index.html */
+            font-size: 2.5em; 
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .subtitle { 
+            color: #e0e0e0; 
+            font-size: 1.2em; 
+            margin-bottom: 30px; 
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #ffdd57;
+            text-decoration: none;
+            font-weight: 500;
+            background: rgba(0,0,0,0.5);
+            padding: 8px 16px;
+            border-radius: 5px;
+        }
+        
+        .back-link:hover {
+            background: rgba(0,0,0,0.8);
+            text-decoration: none;
+        }
+        
+        /* Stats cards - dark theme */
+        .stats { 
+            display: flex; 
+            justify-content: space-around; 
+            margin: 40px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .stat-item { 
+            text-align: center;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            flex: 1 1 150px;
+        }
+        
+        .stat-value { 
+            font-size: 2.2em; 
+            color: #ffdd57; /* Yellow */
+            font-weight: bold; 
+        }
+        
+        .stat-label { 
+            color: #e0e0e0; 
+            font-size: 1em;
+        }
+        
+        /* Cards - dark theme to match index.html */
+        .cards { 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 30px; 
+            justify-content: center;
+            margin: 40px 0;
+        }
+        
+        .card { 
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 15px; 
+            padding: 30px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3); 
+            flex: 1 1 350px;
+            min-width: 300px;
+            max-width: 500px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* ← Centers everything horizontally */
+            text-align: center; /* ← Centers text */
+}
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+            border-color: #27ae60;
+        }
+        
+        .card h2 { 
+            color: #ffdd57; /* Yellow */
+            margin-bottom: 20px; 
+            font-size: 1.8em;
+        }
+        
+        .card p, .card li {
+            color: #f0f0f0;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        
+        .card ol {
+            margin-left: 25px;
+            color: #f0f0f0;
+        }
+        
+        .card li {
+            margin-bottom: 8px;
+        }
+        
+        .btn { 
+            display: inline-block; 
+            background: #27ae60; 
+            color: white; 
+            padding: 12px 30px; 
+            text-decoration: none; 
+            border-radius: 8px; 
+            font-weight: bold; 
+            margin-top: 20px; 
+            transition: all 0.3s; 
+            border: none; 
+            cursor: pointer; 
+        }
+        
+        .btn:hover { 
+            background: #219955; 
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39,174,96,0.3);
+        }
+        
+        /* Crop tags */
+        .crop-list { 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 10px; 
+            margin-top: 20px; 
+        }
+        
+        .crop-tag { 
+            background: rgba(39, 174, 96, 0.2);
+            padding: 6px 15px; 
+            border-radius: 20px; 
+            font-size: 0.9em; 
+            color: #ffdd57;
+            border: 1px solid #27ae60;
+        }
+        
+        footer { 
+            text-align: center; 
+            margin-top: 60px; 
+            padding: 20px;
+            color: #e0e0e0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Mobile responsive */
+        @media screen and (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 15px;
+            }
+            
+            .nav-links {
+                margin-top: 10px;
+            }
+            
+            .nav-links a {
+                margin: 0 10px;
+            }
+            
+            .container {
+                margin-top: 150px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .cards {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .card {
+                width: 100%;
+                max-width: 100%;
+            }
+            
+            .stats {
+                flex-direction: column;
+            }
+            
+            .stat-item {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar - Matches index.html -->
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="{% static 'crop_app/images/logo_white.png' %}" alt="AgroSmart">
+            <h2>AgroSmart</h2>
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'index' %}">Home</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'services' %}">Services</a>
+            <a href="{% url 'contact' %}">Contact</a>
+            
+            {% if request.session.user_id %}
+                <!-- Logged In User -->
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+                <a href="{% url 'profile' %}" class="login-btn">
+                    👤 {{ request.session.user_first_name }}
+                </a>
+                <a href="{% url 'logout' %}" style="color: #ff6b6b;">Logout</a>
+            {% else %}
+                <!-- Not Logged In -->
+                <a href="{% url 'login' %}" class="login-btn">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        <a href="{% url 'services' %}" class="back-link">← Back to Services</a>
+        
+        <header>
+            <h1>🌱 Smart Crop Recommendation</h1>
+            <p class="subtitle">AI-powered system to suggest the best crop for your land</p>
+            {% if user.is_authenticated %}
+                <p style="color: #27ae60; margin-top: 10px;">Welcome back, {{ user.username }}!</p>
+            {% endif %}
+        </header>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value">{{ total_crops|default:"22" }}</div>
+                <div class="stat-label">Crops in Database</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">{{ parameters_count|default:"7" }}</div>
+                <div class="stat-label">Parameters Analyzed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">{{ accuracy|default:">95%" }}</div>
+                <div class="stat-label">Accuracy</div>
+            </div>
+        </div>
+        
+        <div class="cards">
+            <div class="card">
+                <h2>🚀 Get Recommendation</h2>
+                <p>Enter soil and weather conditions to get the best crop recommendation for your farm.</p>
+                <p>Our AI model analyzes 7 different parameters including NPK values, temperature, humidity, pH, and rainfall.</p>
+                <a href="{% url 'predict' %}" class="btn">Start→</a>
+            </div>
+            
+            <div class="card">
+                <h2>📊 How It Works</h2>
+                <ol>
+                    <li>Enter soil NPK values (Nitrogen, Phosphorus, Potassium)</li>
+                    <li>Provide weather conditions (Temperature, Humidity, Rainfall)</li>
+                    <li>Add soil pH level</li>
+                    <li>Get instant crop recommendation</li>
+                </ol>
+                <p style="margin-top: 20px; color: #ffdd57;"><strong>Available Crops:</strong></p>
+                <div class="crop-list">
+                    {% for crop in sample_crops %}
+                        <span class="crop-tag">{{ crop }}</span>
+                    {% empty %}
+                        <span class="crop-tag">Rice</span>
+                        <span class="crop-tag">Wheat</span>
+                        <span class="crop-tag">Maize</span>
+                        <span class="crop-tag">Cotton</span>
+                        <span class="crop-tag">Sugarcane</span>
+                        <span class="crop-tag">Coffee</span>
+                        <span class="crop-tag">Tea</span>
+                        <span class="crop-tag">Groundnut</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© {% now "Y" %} AgroSmart | Developed by Monalisa Kabi</p>
+        </footer>
+    </div>
+
+    <script src="{% static 'crop_app/js/script.js' %}"></script>
+</body>
+</html>

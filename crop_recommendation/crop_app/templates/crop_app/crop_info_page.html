@@ -1,0 +1,443 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop Information - AgroSmart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            color: white;
+            padding: 20px;
+        }
+        
+        /* ✅ FIXED: Navbar with proper z-index and positioning */
+        .navbar {
+            background: rgba(0,0,0,0.9);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 9999;  /* ✅ Increased z-index */
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .logo { 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+        }
+        
+        .logo img { 
+            height: 40px; 
+        }
+        
+        .logo h2 { 
+            color: white; 
+            margin: 0;  /* ✅ Remove default margin */
+        }
+        
+        .nav-links { 
+            display: flex; 
+            align-items: center; 
+            gap: 20px;
+        }
+        
+        .nav-links a { 
+            color: white; 
+            text-decoration: none; 
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover { 
+            color: #ffdd57; 
+        }
+        
+        /* ✅ FIXED: Container spacing to account for fixed navbar */
+        .container { 
+            max-width: 1200px; 
+            margin: 120px auto 40px;  /* ✅ Increased top margin */
+            padding: 0 20px;
+        }
+        
+        .card {
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        h1 { 
+            color: #ffdd57; 
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Dropdown styles */
+        select {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            margin: 20px 0;
+            cursor: pointer;
+        }
+        
+        select option {
+            background-color: #243b55;
+            color: white;
+            padding: 10px;
+        }
+        
+        select option:checked {
+            background-color: #27ae60;
+            color: white;
+        }
+        
+        select option:hover {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .crop-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 30px 0 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+        }
+        
+        .crop-icon {
+            font-size: 3em;
+        }
+        
+        .crop-title {
+            color: #ffdd57;
+            font-size: 2em;
+            font-weight: bold;
+        }
+        
+        .scientific-name {
+            color: #e0e0e0;
+            font-style: italic;
+            font-size: 1.1em;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .info-card {
+            background: rgba(0,0,0,0.5);
+            border-radius: 15px;
+            padding: 20px;
+            border-left: 8px solid;
+            transition: transform 0.3s;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .info-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .info-card p {
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        
+        .info-card strong {
+            color: #ffdd57;
+        }
+        
+        .varieties-section, .states-section {
+            background: rgba(0,0,0,0.5);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            border-left: 8px solid #9b59b6;
+        }
+        
+        .varieties-section h3, .states-section h3 {
+            color: #9b59b6;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tag {
+            background: rgba(155,89,182,0.2);
+            color: #e0e0e0;
+            padding: 8px 16px;
+            border-radius: 50px;
+            border: 1px solid #9b59b6;
+            font-size: 0.95em;
+        }
+        
+        .btn {
+            background: #27ae60;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #219955;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #3498db;
+        }
+        
+        .btn-secondary:hover {
+            background: #2980b9;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .nutrient-table {
+            width: 100%;
+            margin-top: 15px;
+            border-collapse: collapse;
+        }
+        
+        .nutrient-table td {
+            padding: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .nutrient-table td:first-child {
+            color: #ffdd57;
+            font-weight: bold;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #e0e0e0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* ✅ Mobile Responsive Fix */
+        @media screen and (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 15px;
+            }
+            
+            .nav-links {
+                margin-top: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .container {
+                margin-top: 160px;  /* ✅ More space for mobile */
+            }
+            
+            .crop-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .btn-group a {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="{% static 'crop_app/images/logo_white.png' %}" alt="AgroSmart">
+            <h2>AgroSmart</h2>
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'index' %}">Home</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'services' %}">Services</a>
+            <a href="{% url 'contact' %}">Contact</a>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            {% if request.session.user_id %}
+                <a href="{% url 'profile' %}" style="background: #27ae60; padding: 8px 20px; border-radius: 5px;">👤 {{ request.session.user_first_name }}</a>
+                <a href="{% url 'logout' %}" style="color: #ff6b6b;">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}" style="background: #27ae60; padding: 8px 20px; border-radius: 5px;">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h1>
+                <span>🌾</span> Crop Information
+            </h1>
+            <p style="color: #e0e0e0; margin-bottom: 20px;">Select your crop to learn about varieties, seasons, and growing conditions</p>
+            
+            <form method="GET">
+                <select name="crop" onchange="this.form.submit()">
+                    {% for crop in crops %}
+                    <option value="{{ crop }}" {% if selected_crop == crop %}selected{% endif %}>
+                        {{ crop|title }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </form>
+
+            {% if crop_info %}
+            <div class="crop-header">
+                <span class="crop-icon">{{ crop_info.icon|default:'🌾' }}</span>
+                <div>
+                    <div class="crop-title">{{ crop_info.name }}</div>
+                    <div class="scientific-name">{{ crop_info.scientific_name|default:'-' }}</div>
+                </div>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-card" style="border-left-color: #27ae60;">
+                    <h3 style="color: #27ae60;">🌱 Season</h3>
+                    <p>{{ crop_info.season|default:'Not specified' }}</p>
+                </div>
+                
+                <div class="info-card" style="border-left-color: #3498db;">
+                    <h3 style="color: #3498db;">⏳ Duration</h3>
+                    <p>{{ crop_info.duration|default:'Not specified' }}</p>
+                </div>
+                
+                <div class="info-card" style="border-left-color: #e67e22;">
+                    <h3 style="color: #e67e22;">🌡️ Temperature</h3>
+                    <p>{{ crop_info.temperature|default:'Not specified' }}</p>
+                </div>
+                
+                <div class="info-card" style="border-left-color: #f1c40f;">
+                    <h3 style="color: #f1c40f;">☔ Rainfall</h3>
+                    <p>{{ crop_info.rainfall|default:'Not specified' }}</p>
+                </div>
+                
+                <div class="info-card" style="border-left-color: #9b59b6;">
+                    <h3 style="color: #9b59b6;">🧪 Soil Type</h3>
+                    <p>{{ crop_info.soil|default:'Not specified' }}</p>
+                </div>
+                
+                <div class="info-card" style="border-left-color: #e74c3c;">
+                    <h3 style="color: #e74c3c;">💧 Water Need</h3>
+                    <p>{{ crop_info.water_requirement|default:'Not specified' }}</p>
+                </div>
+            </div>
+
+            {% if crop_info.nutrient_requirement %}
+            <div style="margin-top: 30px;">
+                <h3 style="color: #ffdd57; display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                    <span>🧪</span> Nutrient Requirements
+                </h3>
+                <table class="nutrient-table">
+                    <tr>
+                        <td>Nitrogen (N):</td>
+                        <td>{{ crop_info.nutrient_requirement.nitrogen }}</td>
+                    </tr>
+                    <tr>
+                        <td>Phosphorus (P):</td>
+                        <td>{{ crop_info.nutrient_requirement.phosphorus }}</td>
+                    </tr>
+                    <tr>
+                        <td>Potassium (K):</td>
+                        <td>{{ crop_info.nutrient_requirement.potassium }}</td>
+                    </tr>
+                </table>
+            </div>
+            {% endif %}
+
+            {% if crop_info.varieties %}
+            <div class="varieties-section">
+                <h3>
+                    <span>🌱</span> Popular Varieties
+                </h3>
+                <div class="tag-list">
+                    {% for variety in crop_info.varieties %}
+                    <span class="tag">{{ variety }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            {% if crop_info.states %}
+            <div class="states-section">
+                <h3>
+                    <span>📍</span> Major Growing States
+                </h3>
+                <div class="tag-list">
+                    {% for state in crop_info.states %}
+                    <span class="tag">{{ state }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+            
+            {% else %}
+            <div style="text-align: center; padding: 40px; color: #e0e0e0;">
+                <p style="font-size: 1.2em;">No crop information available</p>
+            </div>
+            {% endif %}
+            
+            <div class="btn-group">
+                <a href="{% url 'services' %}" class="btn">← Back to Services</a>
+                <a href="#" onclick="window.location.reload()" class="btn btn-secondary">⟳ Reset</a>
+                <a href="{% url 'crop_recommendation' %}" class="btn" style="background: #ffdd57; color: black;">🤖 Get Recommendation</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© {% now "Y" %} AgroSmart | Developed by Monalisa Kabi</p>
+    </footer>
+</body>
+</html>

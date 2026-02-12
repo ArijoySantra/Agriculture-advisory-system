@@ -1,0 +1,135 @@
+{
+  "rice": {
+    "name": "Rice",
+    "icon": "🌾",
+    "pests": [
+      {
+        "name": "Stem Borer",
+        "symptoms": "Dead hearts in young plants, white ears in mature plants, holes in stems",
+        "chemical": "Carbofuran 3G @ 25 kg/ha or Chlorpyriphos 20 EC @ 2.5 L/ha",
+        "organic": "Neem oil 5ml/L water or NSKE 5% spray, Trichogramma egg cards",
+        "prevention": "Remove and destroy affected tillers, keep field clean, deep plowing in summer"
+      },
+      {
+        "name": "Brown Plant Hopper",
+        "symptoms": "Hopper burn - circular yellowing patches, plant wilting, honeydew secretion",
+        "chemical": "Imidacloprid 200 SL @ 80 ml/ha or Pymetrozine 50 WG @ 300 g/ha",
+        "organic": "Neem seed kernel extract 5% spray, conserve natural predators",
+        "prevention": "Avoid close planting, use resistant varieties, drain field alternately"
+      },
+      {
+        "name": "Leaf Folder",
+        "symptoms": "Leaves folded longitudinally, green tissue scraped, white streaks",
+        "chemical": "Quinalphos 25 EC @ 1.5 L/ha or Chlorantraniliprole 18.5 SC @ 150 ml/ha",
+        "organic": "Spinosad 2.5% SC @ 1 ml/L water, release Trichogramma",
+        "prevention": "Early planting, remove alternate hosts, avoid excess nitrogen"
+      }
+    ]
+  },
+  "wheat": {
+    "name": "Wheat",
+    "icon": "🌾",
+    "pests": [
+      {
+        "name": "Aphids",
+        "symptoms": "Colonies on leaves and ears, sticky honeydew, sooty mold",
+        "chemical": "Dimethoate 30 EC @ 1 L/ha or Imidacloprid @ 100 ml/ha",
+        "organic": "Neem oil 2ml/L water, predatory ladybirds, lacewings",
+        "prevention": "Avoid excessive nitrogen, timely irrigation, conserve natural enemies"
+      },
+      {
+        "name": "Termites",
+        "symptoms": "Dried plants that pull out easily, earthen tunnels on stems",
+        "chemical": "Chlorpyriphos 20 EC @ 2.5 L/ha as soil treatment",
+        "organic": "Neem cake @ 500 kg/ha, well-decomposed FYM, soil solarization",
+        "prevention": "Summer plowing, avoid crop residues in soil, deep planting"
+      }
+    ]
+  },
+  "maize": {
+    "name": "Maize",
+    "icon": "🌽",
+    "pests": [
+      {
+        "name": "Fall Armyworm",
+        "symptoms": "Window pane damage on leaves, frass on whorl, ragged feeding",
+        "chemical": "Emamectin benzoate 5 SG @ 200 g/ha or Spinetoram @ 250 ml/ha",
+        "organic": "Azadirachtin 10000 ppm @ 1.5 ml/L, pheromone traps, neem oil",
+        "prevention": "Early planting, intercropping with cowpea, monitor regularly"
+      },
+      {
+        "name": "Stem Borer",
+        "symptoms": "Shot holes on leaves, dead heart formation, tunneling in stem",
+        "chemical": "Carbofuran 3G @ 8 kg/ha in whorl or Chlorpyriphos granules",
+        "organic": "Trichogramma card @ 50000/ha, neem oil, release predators",
+        "prevention": "Destroy stubble, deep plowing in summer, crop rotation"
+      }
+    ]
+  },
+  "cotton": {
+    "name": "Cotton",
+    "icon": "🌿",
+    "pests": [
+      {
+        "name": "Bollworm",
+        "symptoms": "Bores on bolls and squares, fallen fruiting bodies, entry holes",
+        "chemical": "Cypermethrin 25 EC @ 500 ml/ha or Profenophos @ 2 L/ha",
+        "organic": "Neem seed kernel extract 5%, NSKE 5%, Bt sprays",
+        "prevention": "Grow Bt cotton, pheromone traps, bird perches"
+      },
+      {
+        "name": "Whitefly",
+        "symptoms": "Yellowing, leaf curl, honeydew excretion, sooty mold",
+        "chemical": "Diafenthiuron 50 WP @ 300 g/ha or Pyriproxyfen @ 1 ml/L",
+        "organic": "Yellow sticky traps, neem oil spray, Verticillium lecani",
+        "prevention": "Avoid overlapping crops, early sowing, remove alternate hosts"
+      }
+    ]
+  },
+  "sugarcane": {
+    "name": "Sugarcane",
+    "icon": "🎋",
+    "pests": [
+      {
+        "name": "Early Shoot Borer",
+        "symptoms": "Dead hearts, red internodes with foul smell, bore holes",
+        "chemical": "Chlorpyriphos 20 EC @ 2.5 L/ha or Carbofuran 3G @ 30 kg/ha",
+        "organic": "Trichogramma chilonis, neem cake @ 500 kg/ha, light traps",
+        "prevention": "Set treatment with hot water, remove infected shoots"
+      }
+    ]
+  },
+  "groundnut": {
+    "name": "Groundnut",
+    "icon": "🥜",
+    "pests": [
+      {
+        "name": "Leaf Miner",
+        "symptoms": "Serpentine mines on leaves, defoliation, papery appearance",
+        "chemical": "Triazophos 40 EC @ 1.5 L/ha or Quinalphos @ 1.5 L/ha",
+        "organic": "Neem oil 3ml/L, NSKE 5%, release parasitoids",
+        "prevention": "Deep plowing, crop rotation, remove crop residues"
+      }
+    ]
+  },
+  "vegetables": {
+    "name": "Vegetables",
+    "icon": "🥬",
+    "pests": [
+      {
+        "name": "Fruit Borer",
+        "symptoms": "Bores on fruits, entry holes with excreta, rotting",
+        "chemical": "Spinosad 45 SC @ 200 ml/ha or Emamectin benzoate @ 200 g/ha",
+        "organic": "Neem oil 2ml/L, hand picking of larvae, pheromone traps",
+        "prevention": "Marigold as trap crop, pheromone traps, bird perches"
+      },
+      {
+        "name": "Aphids",
+        "symptoms": "Colonies on tender shoots, leaf curling, sticky honeydew",
+        "chemical": "Thiamethoxam 25 WG @ 100 g/ha or Dimethoate @ 500 ml/ha",
+        "organic": "Neem oil 2ml/L, predatory insects, yellow sticky traps",
+        "prevention": "Yellow sticky traps, avoid excess nitrogen, timely irrigation"
+      }
+    ]
+  }
+}

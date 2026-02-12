@@ -1,0 +1,184 @@
+{
+  "nitrogen": {
+    "name": "Nitrogen (N)",
+    "unit": "ppm",
+    "icon": "🧪",
+    "levels": [
+      {
+        "max": 30,
+        "status": "Very Low",
+        "color": "#e74c3c",
+        "advice": "Critical deficiency. Apply Urea (50-60 kg/ha) immediately.",
+        "organic": "Add Farmyard Manure (10 t/ha) or Vermicompost (3 t/ha)."
+      },
+      {
+        "max": 50,
+        "status": "Low",
+        "color": "#e67e22",
+        "advice": "Deficient. Apply Urea (30-40 kg/ha) as top dressing.",
+        "organic": "Incorporate Green manure or compost."
+      },
+      {
+        "max": 80,
+        "status": "Optimal",
+        "color": "#27ae60",
+        "advice": "Sufficient. Maintain with organic matter.",
+        "organic": "Regular compost application is sufficient."
+      },
+      {
+        "max": 100,
+        "status": "High",
+        "color": "#f1c40f",
+        "advice": "Excess may cause lodging. Reduce nitrogen application.",
+        "organic": "Avoid fresh manure. Use crop residue management."
+      },
+      {
+        "max": 999,
+        "status": "Excessive",
+        "color": "#e74c3c",
+        "advice": "Very high. Skip nitrogen this season.",
+        "organic": "Grow nitrogen-scavenging crops like maize."
+      }
+    ]
+  },
+  "phosphorus": {
+    "name": "Phosphorus (P)",
+    "unit": "ppm",
+    "icon": "⚗️",
+    "levels": [
+      {
+        "max": 15,
+        "status": "Very Low",
+        "color": "#e74c3c",
+        "advice": "Critical. Apply DAP (50-60 kg/ha) before sowing.",
+        "organic": "Add Bone meal or Rock phosphate."
+      },
+      {
+        "max": 25,
+        "status": "Low",
+        "color": "#e67e22",
+        "advice": "Deficient. Apply DAP (30-40 kg/ha) at planting.",
+        "organic": "Use Phosphorus Solubilizing Bacteria (PSB)."
+      },
+      {
+        "max": 40,
+        "status": "Optimal",
+        "color": "#27ae60",
+        "advice": "Sufficient. Maintain with organic amendments.",
+        "organic": "Compost with phosphorus-rich materials."
+      },
+      {
+        "max": 60,
+        "status": "High",
+        "color": "#f1c40f",
+        "advice": "Above optimal. Reduce phosphorus application.",
+        "organic": "Avoid bone meal this season."
+      },
+      {
+        "max": 999,
+        "status": "Excessive",
+        "color": "#e74c3c",
+        "advice": "Very high. Skip phosphorus this season.",
+        "organic": "Plant phosphorus-scavenging cover crops."
+      }
+    ]
+  },
+  "potassium": {
+    "name": "Potassium (K)",
+    "unit": "ppm",
+    "icon": "🧂",
+    "levels": [
+      {
+        "max": 20,
+        "status": "Very Low",
+        "color": "#e74c3c",
+        "advice": "Critical. Apply MOP (40-50 kg/ha) immediately.",
+        "organic": "Add wood ash or banana residue compost."
+      },
+      {
+        "max": 35,
+        "status": "Low",
+        "color": "#e67e22",
+        "advice": "Deficient. Apply MOP (25-30 kg/ha).",
+        "organic": "Incorporate crop residues and compost."
+      },
+      {
+        "max": 60,
+        "status": "Optimal",
+        "color": "#27ae60",
+        "advice": "Sufficient. Maintain with organic matter.",
+        "organic": "Regular compost is sufficient."
+      },
+      {
+        "max": 80,
+        "status": "High",
+        "color": "#f1c40f",
+        "advice": "Above optimal. Reduce potash application.",
+        "organic": "Avoid potassium-rich amendments."
+      },
+      {
+        "max": 999,
+        "status": "Excessive",
+        "color": "#e74c3c",
+        "advice": "Very high. Skip potassium this season.",
+        "organic": "Use low-potassium organic sources."
+      }
+    ]
+  },
+  "ph": {
+    "name": "Soil pH",
+    "unit": "",
+    "icon": "⚖️",
+    "levels": [
+      {
+        "max": 4.5,
+        "status": "Extremely Acidic",
+        "color": "#e74c3c",
+        "advice": "Very severe. Apply Lime (2-3 t/ha).",
+        "crops": "Potato, Tea, Blueberry"
+      },
+      {
+        "max": 5.5,
+        "status": "Strongly Acidic",
+        "color": "#e67e22",
+        "advice": "Acidic. Apply Lime (1-2 t/ha).",
+        "crops": "Rice, Sweet Potato, Cassava"
+      },
+      {
+        "max": 6.5,
+        "status": "Moderately Acidic",
+        "color": "#f1c40f",
+        "advice": "Slightly acidic. Apply Lime (0.5 t/ha) if needed.",
+        "crops": "Maize, Wheat, Soybean"
+      },
+      {
+        "max": 7.3,
+        "status": "Neutral",
+        "color": "#27ae60",
+        "advice": "Ideal pH. No amendment needed.",
+        "crops": "Most crops thrive"
+      },
+      {
+        "max": 8.0,
+        "status": "Slightly Alkaline",
+        "color": "#f1c40f",
+        "advice": "Slightly alkaline. Add organic matter.",
+        "crops": "Spinach, Cabbage, Cauliflower"
+      },
+      {
+        "max": 8.5,
+        "status": "Moderately Alkaline",
+        "color": "#e67e22",
+        "advice": "Alkaline. Apply Sulfur or Gypsum.",
+        "crops": "Asparagus, Okra"
+      },
+      {
+        "max": 999,
+        "status": "Strongly Alkaline",
+        "color": "#e74c3c",
+        "advice": "Severe. Apply elemental sulfur.",
+        "crops": "Very few crops tolerate"
+      }
+    ]
+  }
+}

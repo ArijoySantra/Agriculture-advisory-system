@@ -1,0 +1,197 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About - AgroSmart</title>
+    <link rel="stylesheet" href="{% static 'crop_app/css/style.css' %}">
+    <style>
+        /* ===== About Page Specific Styles ===== */
+        
+        /* Make body scrollable */
+        body {
+            min-height: 100vh;
+            display: block;
+            overflow: auto;
+            position: relative;
+        }
+
+        /* About container */
+        .about-container {
+            margin-top: 120px; /* leave space for fixed navbar */
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Summary box */
+        .about-summary {
+            background: rgba(0,0,0,0.6);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            backdrop-filter: blur(10px);
+            margin-bottom: 40px;
+        }
+
+        .about-summary h2 {
+            color: #ffdd57;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+
+        .about-summary p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* Image gallery */
+        .about-images {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .about-images img {
+            width: 280px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+
+        .about-images img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Mission, vision, values cards */
+        .mission-vision {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .mission, .vision, .values {
+            flex: 1 1 250px;
+            background: rgba(0,0,0,0.6);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .mission h3, .vision h3, .values h3 {
+            color: #ffdd57;
+            margin-bottom: 15px;
+        }
+
+        /* Back to home link */
+        .back-home {
+            display: inline-block;
+            margin-top: 20px;
+            color: #ffdd57;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .back-home:hover {
+            color: white;
+        }
+
+        /* Responsive adjustments */
+        @media screen and (max-width: 768px) {
+            .about-images img {
+                width: 90%;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">
+        <img src="{% static 'crop_app/images/logo_white.png' %}" alt="logo">
+        <h2>AgroSmart</h2>
+    </div>
+    <nav>
+        <a href="{% url 'index' %}">Home</a>
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'services' %}">Services</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        
+        {% if request.session.user_id %}
+            <!-- Logged In User - Show Profile Button with Name -->
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'profile' %}" class="login-btn">
+                👤 {{ request.session.user_first_name }}
+            </a>
+            <a href="{% url 'logout' %}" style="color: #ff6b6b;">Logout</a>
+        {% else %}
+            <!-- Not Logged In - Show Login/Register -->
+            <a href="{% url 'login' %}" class="login-btn">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+    </nav>
+</header>
+
+
+<!-- About Us Content -->
+<section class="about-container">
+
+    <!-- Summary -->
+    <div class="about-summary">
+        <h2>About AgroSmart</h2>
+        <p>AgroSmart is a modern agriculture platform designed to empower farmers with smart technology. 
+        Our solutions include crop monitoring, smart irrigation, weather updates, and market analytics, 
+        helping farmers increase productivity and efficiency.</p>
+        <p>We aim to bridge the gap between traditional farming and modern innovation, 
+        providing tools that are simple, reliable, and effective for every farmer.</p>
+    </div>
+
+    <!-- Image gallery -->
+    <div class="about-images">
+        <img src="{% static 'crop_app/images/farm_field.png' %}" alt="Farm Field">
+        <img src="{% static 'crop_app/images/irrigation.png' %}" alt="Irrigation">
+        <img src="{% static 'crop_app/images/tractor.png' %}" alt="Tractor">
+        <img src="{% static 'crop_app/images/market.png' %}" alt="Market">
+    </div>
+
+    <!-- Mission, Vision, Values -->
+    <div class="mission-vision">
+        <div class="mission">
+            <h3>🌱 Mission</h3>
+            <p>Empower farmers with smart solutions to increase productivity and promote sustainable agriculture.</p>
+        </div>
+        <div class="vision">
+            <h3>🌾 Vision</h3>
+            <p>Integrate technology with agriculture to create smarter, global farming solutions.</p>
+        </div>
+        <div class="values">
+            <h3>💡 Values</h3>
+            <p>Innovation, Sustainability, Empowerment, Accuracy, Transparency</p>
+        </div>
+    </div>
+
+    <!-- Back to Home -->
+    <a href="{% url 'index' %}" class="back-home">← Back to Home</a>
+
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© {% now "Y" %} AgroSmart | Developed by Monalisa Kabi</p>
+</footer>
+
+<script src="{% static 'crop_app/js/script.js' %}"></script>
+</body>
+</html>

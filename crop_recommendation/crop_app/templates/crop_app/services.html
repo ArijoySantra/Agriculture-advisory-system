@@ -1,0 +1,372 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Services - AgroSmart</title>
+    <link rel="stylesheet" href="{% static 'crop_app/css/style.css' %}">
+    <style>
+        .services-container {
+            margin-top: 120px;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+
+        .service-card {
+            display: inline-block;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            width: 280px;
+            margin: 15px;
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            color: white;
+            background: rgba(0,0,0,0.7);
+            margin-top: 50px;
+        }
+        
+        body {
+            min-height: 100vh;
+            display: block;
+            overflow: auto;
+            position: relative;
+            background: linear-gradient(135deg, #1a472a, #2d5a27); /* Add this line */
+        }
+
+        /* REMOVE or COMMENT OUT the entire body::before section */
+        /* body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            animation: agricultureSlide 18s infinite;
+            z-index: -1;
+            filter: brightness(70%);
+        } */
+
+        .navbar {
+            background: rgba(0,0,0,0.8);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        .logo h2 {
+            color: white;
+            margin: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        nav a:hover {
+            color: #ffdd57;
+        }
+
+        .login-btn {
+            background: #27ae60;
+            padding: 8px 20px;
+            border-radius: 5px;
+        }
+
+        .login-btn:hover {
+            background: #219955;
+        }
+        .service-btn {
+    display: inline-block;
+    background: #27ae60;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s;
+    margin-top: auto;
+    border: none;
+    cursor: pointer;
+}
+
+.service-btn:hover {
+    background: #219955;
+    transform: translateY(-2px);
+}
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <img src="{% static 'crop_app/images/logo_white.png' %}" alt="logo">
+        <h2>AgroSmart</h2>
+    </div>
+    <nav>
+        <a href="{% url 'index' %}">Home</a>
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        
+        {% if request.session.user_id %}
+            <!-- Logged In User -->
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'profile' %}" class="login-btn">
+                👤 {{ request.session.user_first_name }}
+            </a>
+            <a href="{% url 'logout' %}" style="color: #ff6b6b;">Logout</a>
+        {% else %}
+            <!-- Not Logged In -->
+            <a href="{% url 'login' %}" class="login-btn">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+    </nav>
+</header>
+
+<section class="services-container">
+    <h1 style="color:#ffdd57; margin-bottom:30px;">🌾 Our Services</h1>
+
+    <div class="service-card">
+    <img src="{% static 'crop_app/images/soil_testing.png' %}" alt="Soil Testing">
+    <h3>🧪 Soil Testing</h3>
+    <p>Analyze soil quality and get instant recommendations.</p>
+    <a href="{% url 'soil_test' %}" class="service-btn">Test Now →</a>
+</div>
+
+    <div class="service-card">
+        <img src="{% static 'crop_app/images/market_prices.jpeg' %}" alt="Market Prices">
+        <h3>📊 Market Prices</h3>
+        <p>Get real-time market price updates for your crops.</p>
+    </div>
+
+    <!-- Weather Updates Card with Live API -->
+<div class="service-card">
+    <img src="{% static 'crop_app/images/weather_updates.jpeg' %}" alt="Weather Updates">
+    <h3>⛅ Live Weather Updates</h3>
+    <p>Get real-time weather conditions at your exact farm location using GPS.</p>
+    
+    <!-- Weather Button -->
+    <button onclick="getWeatherAtMyLocation()" class="service-btn" style="background: #3498db; margin-top: 10px; width: 100%;">
+        🌍 Detect My Weather
+    </button>
+    
+    <!-- Weather Display Area (Hidden by default) -->
+    <div id="weather-display" style="display: none; margin-top: 20px; padding: 15px; background: rgba(0,0,0,0.7); border-radius: 10px; text-align: left;">
+        <div id="weather-content" style="color: white;">
+            Loading...
+        </div>
+    </div>
+</div>
+
+    <div class="service-card">
+    <img src="{% static 'crop_app/images/farm_consultancy.jpeg' %}" alt="Farm Consultancy">
+    <h3>👨‍🌾 Farm Consultancy</h3>
+    <p>Expert advice from agricultural scientists. Get personalized farm solutions.</p>
+    <a href="{% url 'contact' %}?subject=Farm%20Consultancy%20Request" class="service-btn">
+        📞 Consult Now
+    </a>
+</div>
+
+    <!-- AI Crop Recommendation - MOVED HERE -->
+    <div class="service-card">
+        <img src="{% static 'crop_app/images/aiCropRecom.jpg' %}" alt="Crop Recommendation">
+        <h3>🤖 AI Crop Recommendation</h3>
+        <p>ML-powered crop suggestions based on soil and weather parameters.</p>
+        <a href="{% url 'crop_recommendation' %}" style="display: inline-block; background: #ffdd57; color: black; padding: 8px 16px; border-radius: 5px; text-decoration: none; margin-top: 10px; font-weight: bold;">Try Now →</a>
+    </div>
+
+   <div class="service-card">
+    <img src="{% static 'crop_app/images/pest_control.jpeg' %}" alt="Pest Control">
+    <h3>🐛 Pest Control</h3>
+    <p>Identify pests and get instant chemical & organic solutions for your crops.</p>
+    <a href="{% url 'pest_control' %}" class="service-btn">Identify Pest →</a>
+</div>
+
+   <div class="service-card">
+    <img src="{% static 'crop_app/images/fertilizer_advice.jpeg' %}" alt="Fertilizer Advice">
+    <h3>🧪 Fertilizer Advice</h3>
+    <p>Get personalized fertilizer recommendations for your crops.</p>
+    <a href="{% url 'fertilizer_advice' %}" class="service-btn">Get Advice →</a>
+</div>
+
+    <div class="service-card">
+        <img src="{% static 'crop_app/images/organic_farming.jpeg' %}" alt="Organic Farming">
+        <h3>🌱 Organic Farming</h3>
+        <p>Guidance and techniques for sustainable organic farming.</p>
+    </div>
+
+    <div class="service-card">
+        <img src="{% static 'crop_app/images/machine_rental.jpeg' %}" alt="Farm Machinery Rental">
+        <h3>🚜 Farm Machinery Rental</h3>
+        <p>Access to tractors and machines without heavy investment.</p>
+    </div>
+
+    <div class="service-card">
+        <img src="{% static 'crop_app/images/smart_irrigation.jpeg' %}" alt="Smart Irrigation">
+        <h3>💧 Smart Irrigation</h3>
+        <p>Automated irrigation system to save water.</p>
+    </div>
+    <div class="service-card">
+    <img src="{% static 'crop_app/images/GoodCrop.jpeg' %}" alt="Crop Information">
+    <h3>🌾 Crop Information</h3>
+    <p>Learn about crop varieties, seasons, growing conditions, and nutrient requirements.</p>
+    <a href="{% url 'crop_info_page' %}" class="service-btn">Learn More →</a>
+</div>
+</div>
+    
+
+</section>
+
+<footer>
+    <p>© {% now "Y" %} AgroSmart | Developed by Monalisa Kabi</p>
+</footer>
+
+<script src="{% static 'crop_app/js/script.js' %}"></script>
+
+<!-- Weather API JavaScript -->
+<script>
+// ============ WEATHER FUNCTION ============
+function getWeatherAtMyLocation() {
+    const weatherDiv = document.getElementById('weather-display');
+    const weatherContent = document.getElementById('weather-content');
+    
+    if (!weatherDiv || !weatherContent) return;
+    
+    weatherDiv.style.display = 'block';
+    weatherContent.innerHTML = '<div style="text-align: center;">📍 Requesting your location...</div>';
+    
+    if (!navigator.geolocation) {
+        weatherContent.innerHTML = '<div style="color: #ff6b6b;">❌ Geolocation is not supported by your browser.</div>';
+        return;
+    }
+    
+    navigator.geolocation.getCurrentPosition(
+        function(position) {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+            
+            weatherContent.innerHTML = '<div style="text-align: center;">📍 Location acquired!<br>Fetching weather data...</div>';
+            
+            // Use direct URL paths (NOT Django template tags)
+            fetch(`/weather/coords/?lat=${lat}&lon=${lon}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        weatherContent.innerHTML = `<div style="color: #ff6b6b;">❌ Error: ${data.error}</div>`;
+                    } else {
+                        weatherContent.innerHTML = `
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <div style="font-size: 48px;">⛅</div>
+                                <div style="flex: 1;">
+                                    <h4 style="color: #ffdd57; margin-bottom: 5px;">📍 ${data.location}</h4>
+                                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                                        <span style="background: rgba(52,152,219,0.3); padding: 5px 12px; border-radius: 20px;">
+                                            🌡️ ${data.temperature}°C
+                                        </span>
+                                        <span style="background: rgba(39,174,96,0.3); padding: 5px 12px; border-radius: 20px;">
+                                            💧 ${data.humidity}%
+                                        </span>
+                                        <span style="background: rgba(155,89,182,0.3); padding: 5px 12px; border-radius: 20px;">
+                                            🌬️ ${data.conditions}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                })
+                .catch(() => {
+                    fallbackToIPLocation();
+                });
+        },
+        function(error) {
+            let message = 'Unknown error';
+            if (error.code === 1) message = 'Permission denied. Using approximate location.';
+            else if (error.code === 2) message = 'Position unavailable. Using approximate location.';
+            else if (error.code === 3) message = 'Location request timed out. Using approximate location.';
+            
+            weatherContent.innerHTML = `<div style="color: #ffdd57;">⚠️ ${message}</div>`;
+            fallbackToIPLocation();
+        }
+    );
+}
+
+// ============ WEATHER FALLBACK ============
+function fallbackToIPLocation() {
+    const weatherContent = document.getElementById('weather-content');
+    if (!weatherContent) return;
+    
+    fetch('/weather/ip/')
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                weatherContent.innerHTML += `<div style="color: #ff6b6b; margin-top: 10px;">❌ ${data.error}</div>`;
+            } else {
+                weatherContent.innerHTML += `
+                    <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.2);">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <img src="${data.icon}" alt="Weather icon" style="width: 50px; height: 50px;">
+                            <div>
+                                <h4 style="color: #ffdd57; margin-bottom: 5px;">📍 ${data.location}</h4>
+                                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                    <span>🌡️ ${data.temperature}°C</span>
+                                    <span>💧 ${data.humidity}%</span>
+                                    <span>🌬️ ${data.conditions}</span>
+                                </div>
+                                ${data.note ? `<p style="color: #e0e0e0; font-size: 0.8em; margin-top: 5px;">${data.note}</p>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        })
+        .catch(() => {
+            weatherContent.innerHTML += `<div style="color: #ff6b6b; margin-top: 10px;">❌ Could not get weather data.</div>`;
+        });
+}
+</script>
+
+
+</body>
+</html>

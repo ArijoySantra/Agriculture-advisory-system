@@ -1,0 +1,251 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - AgroSmart</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            width: 100%;
+        }
+        .form-box {
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+        h2 {
+            color: #ffdd57;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .form-row .input-box {
+            flex: 1;
+        }
+        .input-box {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .input-box input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+        .input-box input:focus {
+            border-color: #27ae60;
+            outline: none;
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 0 10px rgba(39,174,96,0.2);
+        }
+        .input-box label {
+            position: absolute;
+            top: 12px;
+            left: 15px;
+            color: #e0e0e0;
+            transition: 0.3s;
+            pointer-events: none;
+        }
+        .input-box input:focus ~ label,
+        .input-box input:valid ~ label {
+            top: -20px;
+            left: 0;
+            color: #ffdd57;
+            font-size: 0.85em;
+        }
+        button[type="submit"] {
+            width: 100%;
+            padding: 14px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        button[type="submit"]:hover {
+            background: #219955;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39,174,96,0.3);
+        }
+        .messages {
+            margin-bottom: 20px;
+        }
+        .message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .message.error {
+            background: rgba(231,76,60,0.2);
+            color: #ff6b6b;
+            border-left: 5px solid #e74c3c;
+        }
+        .message.success {
+            background: rgba(39,174,96,0.2);
+            color: #27ae60;
+            border-left: 5px solid #27ae60;
+        }
+        a {
+            color: #ffdd57;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #e0e0e0;
+        }
+        .helptext {
+            display: block;
+            color: #e0e0e0;
+            font-size: 0.8em;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-box">
+            <h2>📝 Create Account</h2>
+
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{% url 'register' %}">
+                {% csrf_token %}
+                
+                <!-- First Row: First Name & Last Name -->
+                <div class="form-row">
+                    <div class="input-box">
+                        <input type="text" name="first_name" id="first_name" required>
+                        <label>First Name</label>
+                    </div>
+                    <div class="input-box">
+                        <input type="text" name="last_name" id="last_name" required>
+                        <label>Last Name</label>
+                    </div>
+                </div>
+
+                <!-- Phone Number -->
+                <div class="input-box">
+                    <input type="tel" name="phone_number" id="phone_number" required pattern="[0-9]{10}" title="Enter 10 digit phone number">
+                    <label>Phone Number</label>
+                    <div class="helptext">10 digit mobile number</div>
+                </div>
+
+                <!-- Date of Birth -->
+                <div class="input-box">
+                    <input type="date" name="dob" id="dob" required>
+                    <label>Date of Birth</label>
+                </div>
+
+                <!-- Government ID -->
+                <!--<div class="input-box">
+                    <input type="text" name="govt_id" id="govt_id" required>
+                    <label>Government ID (Aadhar/PAN)</label>
+                    <div class="helptext">Aadhar number or PAN card</div>
+                </div>-->
+
+                <!-- Email -->
+                <div class="input-box">
+                    <input type="email" name="email" id="email" required>
+                    <label>Email</label>
+                </div>
+
+                <!-- Password -->
+                <div class="input-box">
+                    <input type="password" name="password" id="password" required>
+                    <label>Password</label>
+                    <div class="helptext">Minimum 8 characters</div>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="input-box">
+                    <input type="password" name="confirm_password" id="confirmPassword" required>
+                    <label>Confirm Password</label>
+                </div>
+
+                <button type="submit">Register</button>
+            </form>
+
+            <div class="login-link">
+                Already have an account? 
+                <a href="{% url 'login' %}">Login here</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Client-side validation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const password = document.getElementById('password').value;
+            const confirm = document.getElementById('confirmPassword').value;
+            const phone = document.getElementById('phone_number').value;
+            
+            if (password !== confirm) {
+                e.preventDefault();
+                alert('Passwords do not match!');
+                return false;
+            }
+            
+            if (password.length < 8) {
+                e.preventDefault();
+                alert('Password must be at least 8 characters long!');
+                return false;
+            }
+            
+            if (!/^\d{10}$/.test(phone)) {
+                e.preventDefault();
+                alert('Please enter a valid 10 digit phone number!');
+                return false;
+            }
+        });
+
+        // Floating label fix for date input
+        document.querySelectorAll('input[type="date"]').forEach(input => {
+            input.addEventListener('change', function() {
+                if (this.value) {
+                    this.classList.add('valid');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

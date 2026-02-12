@@ -1,0 +1,538 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Soil Test Results - AgroSmart</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #141e30, #243b55);
+            min-height: 100vh; 
+            padding: 20px;
+            color: white;
+        }
+        
+        .navbar {
+            background: rgba(0,0,0,0.9);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo img {
+            height: 40px;
+        }
+        
+        .logo h2 {
+            color: white;
+            margin: 0;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #ffdd57;
+        }
+        
+        .login-btn {
+            background: #27ae60;
+            padding: 8px 20px;
+            border-radius: 5px;
+        }
+        
+        .container { 
+            max-width: 1200px; 
+            margin: 120px auto 40px;
+            padding: 0 20px;
+        }
+        
+        .results-header {
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+        
+        h1 { 
+            color: #ffdd57; 
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+        
+        .summary-badge {
+            display: inline-block;
+            background: rgba(39,174,96,0.2);
+            color: #27ae60;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            border: 1px solid #27ae60;
+            margin-top: 10px;
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .nutrient-card {
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .nutrient-card:hover {
+            transform: translateY(-5px);
+            border-color: {{ nutrient.color }};
+        }
+        
+        .nutrient-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .nutrient-icon {
+            font-size: 2.5em;
+        }
+        
+        .nutrient-title {
+            flex: 1;
+        }
+        
+        .nutrient-title h2 {
+            color: {{ nutrient.color }};
+            margin-bottom: 5px;
+        }
+        
+        .value-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .value-box {
+            background: rgba(0,0,0,0.4);
+            padding: 15px 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .value-label {
+            color: #e0e0e0;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+        
+        .value-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: {{ nutrient.color }};
+        }
+        
+        .value-unit {
+            color: #e0e0e0;
+            font-size: 0.9em;
+            margin-left: 5px;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: bold;
+            background: {{ nutrient.color }}20;
+            color: {{ nutrient.color }};
+            border: 1px solid {{ nutrient.color }};
+        }
+        
+        .advice-section {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+        }
+        
+        .advice-title {
+            color: {{ nutrient.color }};
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .advice-text {
+            color: white;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .organic-tip {
+            background: rgba(39,174,96,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #27ae60;
+            margin-top: 10px;
+        }
+        
+        .organic-tip strong {
+            color: #27ae60;
+        }
+        
+        .crops-suggestion {
+            background: rgba(255,221,87,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #ffdd57;
+            margin-top: 10px;
+        }
+        
+        .crops-suggestion strong {
+            color: #ffdd57;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 40px;
+            justify-content: center;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+        
+        .btn-primary {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #219955;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(39,174,96,0.3);
+        }
+        
+        .btn-secondary {
+            background: #3498db;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #ffdd57;
+            color: #ffdd57;
+        }
+        
+        .btn-outline:hover {
+            background: rgba(255,221,87,0.1);
+            transform: translateY(-2px);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #e0e0e0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        @media screen and (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 15px;
+            }
+            .nav-links {
+                margin-top: 10px;
+            }
+            .container {
+                margin-top: 180px;
+            }
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="{% static 'crop_app/images/logo_white.png' %}" alt="AgroSmart">
+            <h2>AgroSmart</h2>
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'index' %}">Home</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'services' %}">Services</a>
+            <a href="{% url 'contact' %}">Contact</a>
+            {% if request.session.user_id %}
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+                <a href="{% url 'profile' %}" class="login-btn">👤 {{ request.session.user_first_name }}</a>
+                <a href="{% url 'logout' %}" style="color: #ff6b6b;">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="login-btn">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Results Header -->
+        <div class="results-header">
+            <h1>🧪 Your Soil Health Report</h1>
+            <p style="color: #e0e0e0; font-size: 1.2em; margin-bottom: 20px;">
+                Analysis based on your soil test values
+            </p>
+            <div class="summary-badge">
+                📍 Test Date: {{ test_date|date:"F d, Y" }}
+            </div>
+        </div>
+
+        <!-- Soil Parameters Summary -->
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 30px;">
+            <div style="background: rgba(0,0,0,0.4); padding: 15px; border-radius: 10px; text-align: center;">
+                <div style="color: #ffdd57; font-size: 0.9em;">Nitrogen (N)</div>
+                <div style="font-size: 1.5em; font-weight: bold; color: {{ nitrogen.color }};">{{ nitrogen.value }} ppm</div>
+            </div>
+            <div style="background: rgba(0,0,0,0.4); padding: 15px; border-radius: 10px; text-align: center;">
+                <div style="color: #ffdd57; font-size: 0.9em;">Phosphorus (P)</div>
+                <div style="font-size: 1.5em; font-weight: bold; color: {{ phosphorus.color }};">{{ phosphorus.value }} ppm</div>
+            </div>
+            <div style="background: rgba(0,0,0,0.4); padding: 15px; border-radius: 10px; text-align: center;">
+                <div style="color: #ffdd57; font-size: 0.9em;">Potassium (K)</div>
+                <div style="font-size: 1.5em; font-weight: bold; color: {{ potassium.color }};">{{ potassium.value }} ppm</div>
+            </div>
+            <div style="background: rgba(0,0,0,0.4); padding: 15px; border-radius: 10px; text-align: center;">
+                <div style="color: #ffdd57; font-size: 0.9em;">Soil pH</div>
+                <div style="font-size: 1.5em; font-weight: bold; color: {{ ph.color }};">{{ ph.value }}</div>
+            </div>
+        </div>
+
+        <!-- Detailed Results Grid -->
+        <div class="results-grid">
+            <!-- Nitrogen Card -->
+            <div class="nutrient-card">
+                <div class="nutrient-header">
+                    <div class="nutrient-icon">🧪</div>
+                    <div class="nutrient-title">
+                        <h2 style="color: {{ nitrogen.color }};">Nitrogen (N)</h2>
+                        <p style="color: #e0e0e0;">Primary growth nutrient</p>
+                    </div>
+                </div>
+                
+                <div class="value-display">
+                    <div class="value-box">
+                        <div class="value-label">Your Value</div>
+                        <div>
+                            <span class="value-number" style="color: {{ nitrogen.color }};">{{ nitrogen.value }}</span>
+                            <span class="value-unit">ppm</span>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="status-badge" style="background: {{ nitrogen.color }}20; color: {{ nitrogen.color }}; border-color: {{ nitrogen.color }};">
+                            {{ nitrogen.status }}
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="advice-section">
+                    <div class="advice-title">
+                        <span>💡</span> Recommendation
+                    </div>
+                    <div class="advice-text">
+                        {{ nitrogen.advice }}
+                    </div>
+                    {% if nitrogen.organic %}
+                    <div class="organic-tip">
+                        <strong>🌱 Organic Alternative:</strong> {{ nitrogen.organic }}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Phosphorus Card -->
+            <div class="nutrient-card">
+                <div class="nutrient-header">
+                    <div class="nutrient-icon">⚗️</div>
+                    <div class="nutrient-title">
+                        <h2 style="color: {{ phosphorus.color }};">Phosphorus (P)</h2>
+                        <p style="color: #e0e0e0;">Root development</p>
+                    </div>
+                </div>
+                
+                <div class="value-display">
+                    <div class="value-box">
+                        <div class="value-label">Your Value</div>
+                        <div>
+                            <span class="value-number" style="color: {{ phosphorus.color }};">{{ phosphorus.value }}</span>
+                            <span class="value-unit">ppm</span>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="status-badge" style="background: {{ phosphorus.color }}20; color: {{ phosphorus.color }}; border-color: {{ phosphorus.color }};">
+                            {{ phosphorus.status }}
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="advice-section">
+                    <div class="advice-title">
+                        <span>💡</span> Recommendation
+                    </div>
+                    <div class="advice-text">
+                        {{ phosphorus.advice }}
+                    </div>
+                    {% if phosphorus.organic %}
+                    <div class="organic-tip">
+                        <strong>🌱 Organic Alternative:</strong> {{ phosphorus.organic }}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Potassium Card -->
+            <div class="nutrient-card">
+                <div class="nutrient-header">
+                    <div class="nutrient-icon">🧂</div>
+                    <div class="nutrient-title">
+                        <h2 style="color: {{ potassium.color }};">Potassium (K)</h2>
+                        <p style="color: #e0e0e0;">Disease resistance</p>
+                    </div>
+                </div>
+                
+                <div class="value-display">
+                    <div class="value-box">
+                        <div class="value-label">Your Value</div>
+                        <div>
+                            <span class="value-number" style="color: {{ potassium.color }};">{{ potassium.value }}</span>
+                            <span class="value-unit">ppm</span>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="status-badge" style="background: {{ potassium.color }}20; color: {{ potassium.color }}; border-color: {{ potassium.color }};">
+                            {{ potassium.status }}
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="advice-section">
+                    <div class="advice-title">
+                        <span>💡</span> Recommendation
+                    </div>
+                    <div class="advice-text">
+                        {{ potassium.advice }}
+                    </div>
+                    {% if potassium.organic %}
+                    <div class="organic-tip">
+                        <strong>🌱 Organic Alternative:</strong> {{ potassium.organic }}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- pH Card -->
+            <div class="nutrient-card">
+                <div class="nutrient-header">
+                    <div class="nutrient-icon">⚖️</div>
+                    <div class="nutrient-title">
+                        <h2 style="color: {{ ph.color }};">Soil pH</h2>
+                        <p style="color: #e0e0e0;">Nutrient availability</p>
+                    </div>
+                </div>
+                
+                <div class="value-display">
+                    <div class="value-box">
+                        <div class="value-label">Your Value</div>
+                        <div>
+                            <span class="value-number" style="color: {{ ph.color }};">{{ ph.value }}</span>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="status-badge" style="background: {{ ph.color }}20; color: {{ ph.color }}; border-color: {{ ph.color }};">
+                            {{ ph.status }}
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="advice-section">
+                    <div class="advice-title">
+                        <span>💡</span> Recommendation
+                    </div>
+                    <div class="advice-text">
+                        {{ ph.advice }}
+                    </div>
+                    {% if ph.crops %}
+                    <div class="crops-suggestion">
+                        <strong>🌾 Suitable Crops:</strong> {{ ph.crops }}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <a href="{% url 'soil_test' %}" class="btn btn-outline">🔬 Test Another Sample</a>
+            <a href="{% url 'predict' %}?nitrogen={{ nitrogen.value }}&phosphorus={{ phosphorus.value }}&potassium={{ potassium.value }}&ph={{ ph.value }}&temperature=25&humidity=50&rainfall=100" class="btn btn-primary">
+                🌾 Get Crop Recommendations
+            </a>
+            <a href="{% url 'services' %}" class="btn btn-secondary">📋 More Services</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© {% now "Y" %} AgroSmart | Developed by Monalisa Kabi</p>
+    </footer>
+</body>
+</html>

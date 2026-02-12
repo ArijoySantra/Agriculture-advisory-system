@@ -1,0 +1,218 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact - AgroSmart</title>
+    <link rel="stylesheet" href="{% static 'crop_app/css/style.css' %}">
+    <!-- Font Awesome CDN for social media icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: white;
+            display: block;
+            overflow: auto;
+            position: relative;
+        }
+        
+        .contact-section {
+            margin-top: 120px;
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        .contact-section h1 {
+            margin-bottom: 30px;
+        }
+
+        .contact-wrapper {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .contact-info, .contact-form {
+            width: 320px;
+            padding: 25px;
+            border-radius: 15px;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            text-align: left;
+        }
+
+        .contact-info p {
+            margin: 12px 0;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            background: #ffdd57;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .contact-form button:hover {
+            background: white;
+        }
+
+        .social-media {
+            margin-top: 20px;
+        }
+
+        .social-media a {
+            margin: 0 10px;
+            font-size: 28px;
+            color: #ffdd57;
+            transition: 0.3s;
+        }
+
+        .social-media a:hover {
+            color: white;
+        }
+
+        .map-container {
+            margin-top: 40px;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+        }
+
+        /* Alert messages styling */
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        .alert-success {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .alert-error {
+            background-color: #f44336;
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            background: rgba(0,0,0,0.7);
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <img src="{% static 'crop_app/images/logo_white.png' %}" alt="logo" width="40">
+        <h2>AgroSmart</h2>
+    </div>
+    <nav>
+        <a href="{% url 'index' %}">Home</a>
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'services' %}">Services</a>
+        
+        {% if request.session.user_id %}
+            <!-- Logged In User -->
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'profile' %}" class="login-btn">
+                👤 {{ request.session.user_first_name }}
+            </a>
+            <a href="{% url 'logout' %}" style="color: #ff6b6b;">Logout</a>
+        {% else %}
+            <!-- Not Logged In -->
+            <a href="{% url 'login' %}" class="login-btn">Login</a>
+        {% endif %}
+    </nav>
+</header>
+
+<section class="contact-section">
+    <h1>📞 Contact Us</h1>
+
+    <!-- Display Django messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="contact-wrapper">
+
+        <!-- Contact Info + Social Media -->
+        <div class="contact-info">
+            <h3>Get in Touch</h3>
+            <p><strong>📍 Location:</strong> {{ contact_info.location|default:"Bhubaneswar, Odisha, India" }}</p>
+            <p><strong>📧 Email:</strong> {{ contact_info.email|default:"support@agrosmart.com" }}</p>
+            <p><strong>📱 Phone:</strong> {{ contact_info.phone|default:"+91 98765 43210" }}</p>
+
+            <div class="social-media">
+                <a href="{{ social_links.facebook|default:'https://www.facebook.com' }}" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="{{ social_links.twitter|default:'https://www.twitter.com' }}" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="{{ social_links.instagram|default:'https://www.instagram.com' }}" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="{{ social_links.linkedin|default:'https://www.linkedin.com' }}" target="_blank"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form">
+            <form method="POST" action="{% url 'contact' %}">
+                {% csrf_token %}
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <input type="text" name="subject" placeholder="Subject" required>
+                <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- Google Map -->
+    <div class="map-container">
+        <iframe 
+            src="https://www.google.com/maps?q={{ map_location|urlencode:'Bhubaneswar,Odisha,India' }}&output=embed"
+            allowfullscreen="" 
+            loading="lazy">
+        </iframe>
+    </div>
+
+</section>
+
+<footer>
+    <p>© {% now "Y" %} AgroSmart | Developed by Monalisa Kabi</p>
+</footer>
+
+<script src="{% static 'crop_app/js/script.js' %}"></script>
+</body>
+</html>

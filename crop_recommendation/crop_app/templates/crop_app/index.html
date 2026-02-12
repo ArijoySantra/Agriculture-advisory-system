@@ -1,0 +1,148 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AgroSmart - Home</title>
+    <link rel="stylesheet" href="{% static 'crop_app/css/style.css' %}">
+    <style>
+        .hero {
+            margin-top: 120px;
+            text-align: center;
+            color: white;
+        }
+        .hero img {
+            width: 50%;
+            max-height: 200px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+        body {
+            min-height: 100vh;
+            display: block;
+            overflow: auto;
+            position: relative;
+        }
+        .hero-btn {
+            display: inline-block;
+            background: #27ae60;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .hero-btn:hover {
+            background: #219955;
+            transform: translateY(-2px);
+        }
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            padding: 50px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .card {
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            color: white;
+            width: 300px;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+        }
+        .card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            background: rgba(0,0,0,0.7);
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">
+        <img src="{% static 'crop_app/images/logo_white.png' %}" alt="logo">
+        <h2>AgroSmart</h2>
+    </div>
+    <nav>
+        <a href="{% url 'index' %}">Home</a>
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'services' %}">Services</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        
+        {% if request.session.user_id %}
+            <!-- Logged In User - Show Profile Button with Name -->
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'profile' %}" class="login-btn">
+                👤 {{ request.session.user_first_name }}
+            </a>
+            <a href="{% url 'logout' %}" style="color: #ff6b6b;">Logout</a>
+        {% else %}
+            <!-- Not Logged In - Show Login/Register -->
+            <a href="{% url 'login' %}" class="login-btn">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <img src="{% static 'crop_app/images/hero_farm.jpeg' %}" alt="Smart Agriculture">
+    <h1>🌾 Smart Agriculture System</h1>
+    <p>Empowering Farmers with Modern Technology & Smart Solutions</p>
+    <a href="{% url 'services' %}"><button class="hero-btn">Explore Services</button></a>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="features">
+    <div class="card">
+        <img src="{% static 'crop_app/images/crop_monitoring.jpeg' %}" alt="Crop Monitoring">
+        <h3>🌱 Crop Monitoring</h3>
+        <p>Real-time monitoring of crops using smart sensors.</p>
+    </div>
+
+    <div class="card">
+        <img src="{% static 'crop_app/images/smart_irrigation.jpeg' %}" alt="Smart Irrigation">
+        <h3>💧 Smart Irrigation</h3>
+        <p>Automated irrigation system to save water.</p>
+    </div>
+
+    <div class="card">
+        <img src="{% static 'crop_app/images/data_analytics.jpeg' %}" alt="Data Analytics">
+        <h3>📊 Data Analytics</h3>
+        <p>Analyze farm data to increase productivity.</p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© {% now "Y" %} AgroSmart | Developed by Monalisa Kabi</p>
+</footer>
+
+<script src="{% static 'crop_app/js/script.js' %}"></script>
+</body>
+</html>

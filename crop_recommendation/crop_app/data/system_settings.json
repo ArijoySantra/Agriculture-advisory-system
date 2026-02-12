@@ -1,0 +1,32 @@
+{
+  "app_name": "AgroSmart",
+  "app_version": "1.0.0",
+  "maintenance_mode": false,
+  "allow_registration": true,
+  "allow_predictions": true,
+  "contact_email": "support@gmail.com",
+  "admin_email": "admin@gmail.com",
+  "weather_api": {
+    "provider": "Open-Meteo",
+    "enabled": true
+  },
+  "crop_model": {
+    "accuracy": 99.32,
+    "features": ["N", "P", "K", "temperature", "humidity", "ph", "rainfall"]
+  },
+  "soil_thresholds": {
+    "nitrogen": {"low": 30, "optimal": 80, "high": 100},
+    "phosphorus": {"low": 15, "optimal": 40, "high": 60},
+    "potassium": {"low": 20, "optimal": 60, "high": 80},
+    "ph": {"acidic": 6.5, "neutral": 7.3, "alkaline": 8.0}
+  },
+  "features": {
+    "soil_testing": true,
+    "weather_updates": true,
+    "crop_recommendation": true,
+    "pest_control": false,
+    "fertilizer_advice": false,
+    "machinery_rental": false,
+    "market_prices": false
+  }
+}
